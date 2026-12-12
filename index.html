@@ -23,85 +23,6 @@
 
     <!-- MAIN CSS -->
     <link rel="stylesheet" href="style.css">
-<style>
-
-/* ENTRY PAGE ONLY — scoped so the other wedding pages remain unchanged */
-#entryPage.entry-page {
-    --entry-ink:#39352f; --entry-gold:#a58a62; --entry-muted:#887d6d;
-    position:relative; isolation:isolate; display:flex; align-items:center; justify-content:center;
-    min-height:100svh; width:100%; overflow:hidden; box-sizing:border-box;
-    padding:clamp(34px,6vh,66px) 22px; color:var(--entry-ink);
-    background:radial-gradient(ellipse at 50% 42%,#fff 0%,#faf7f0 55%,#f1ebe0 100%);
-}
-#entryPage .entry-editorial-frame {position:absolute;z-index:-1;inset:17px;border:1px solid rgba(165,138,98,.42);pointer-events:none}
-#entryPage .entry-editorial-frame:before,#entryPage .entry-editorial-frame:after {content:"";position:absolute;left:50%;width:76px;height:1px;background:var(--entry-gold);transform:translateX(-50%)}
-#entryPage .entry-editorial-frame:before{top:-1px} #entryPage .entry-editorial-frame:after{bottom:-1px}
-#entryPage .entry-page-inner {position:relative;z-index:1;width:min(100%,760px);margin:auto;text-align:center;display:flex;flex-direction:column;align-items:center}
-#entryPage .entry-monogram {display:flex;align-items:baseline;gap:5px;margin-bottom:14px;color:var(--entry-gold);font:23px "Cormorant Garamond",serif;letter-spacing:2px}
-#entryPage .entry-monogram i {font:normal 22px "Alex Brush",cursive;color:#b49b76}
-#entryPage .entry-eyebrow,#entryPage .entry-date-label,#entryPage .entry-footer-note {margin:0;color:var(--entry-muted);font:500 9px "Montserrat",sans-serif;letter-spacing:3.2px}
-#entryPage .entry-names {display:flex;flex-direction:column;align-items:center;margin:8px 0 0;color:#51483e;font:400 clamp(64px,9vw,100px)/.76 "Alex Brush",cursive}
-#entryPage .entry-names i {display:block;margin:4px 0 2px;color:var(--entry-gold);font:normal .48em/1 "Alex Brush",cursive}
-#entryPage .entry-subtitle {margin:15px 0 21px;color:var(--entry-muted);font:italic 17px "Cormorant Garamond",serif}
-#entryPage .entry-photo-composition {position:relative;width:min(68vw,285px);margin:0 auto 19px}
-#entryPage .entry-photo-frame {position:relative;width:100%;aspect-ratio:4/3.15;padding:8px;background:rgba(255,255,255,.72);border:1px solid rgba(165,138,98,.7);box-shadow:0 15px 35px rgba(74,61,43,.13);transform:rotate(-1.5deg);box-sizing:border-box}
-#entryPage .entry-photo-frame:after {content:"";position:absolute;inset:4px;border:1px solid rgba(165,138,98,.28);pointer-events:none}
-#entryPage .entry-photo-frame img {display:block;width:100%;height:100%;object-fit:cover;object-position:center}
-#entryPage .entry-photo-index {position:absolute;z-index:2;top:13px;left:-28px;color:var(--entry-muted);font:8px "Montserrat",sans-serif;letter-spacing:1.5px;writing-mode:vertical-rl;transform:rotate(180deg)}
-#entryPage .entry-photo-index i {color:var(--entry-gold);font-style:normal}
-#entryPage .entry-photo-caption {display:block;margin-top:10px;color:#887b68;font:italic 15px "Cormorant Garamond",serif}
-#entryPage .entry-photo-sparkle {position:absolute;color:var(--entry-gold);line-height:1}
-#entryPage .entry-sparkle-one {top:-17px;right:-19px;font-size:27px}
-#entryPage .entry-sparkle-two {bottom:29px;left:-22px;font-size:15px}
-#entryPage .entry-date-block {margin-top:4px}
-#entryPage .entry-date-label {font-size:8px;letter-spacing:3px}
-#entryPage .entry-date {display:flex;align-items:center;justify-content:center;gap:13px;margin:8px 0 0;color:#51483e;font:500 19px "Cormorant Garamond",serif;letter-spacing:2px}
-#entryPage .entry-date i {width:3px;height:3px;border-radius:50%;background:var(--entry-gold)}
-#entryPage .entry-welcome {margin:11px 0 17px;color:var(--entry-muted);font:italic 16px "Cormorant Garamond",serif}
-#entryPage .entry-enter-button {display:inline-flex;align-items:center;justify-content:center;gap:17px;min-height:43px;padding:0 22px;border:1px solid rgba(165,138,98,.85);border-radius:0;background:rgba(255,255,255,.35);color:#625541;font:500 8px "Montserrat",sans-serif;letter-spacing:2px;cursor:pointer;transition:.25s}
-#entryPage .entry-enter-button b {color:var(--entry-gold);font-size:15px;font-weight:400}
-#entryPage .entry-enter-button:hover {background:#9b8059;color:#fff;transform:translateY(-2px)}
-#entryPage .entry-enter-button:hover b {color:#fff}
-#entryPage .entry-footer-note {margin-top:17px;font-size:7px;letter-spacing:2.4px;opacity:.75}
-#entryPage .entry-botanical {position:absolute;top:50%;display:flex;flex-direction:column;gap:4px;color:rgba(155,128,89,.36);font:clamp(34px,5vw,62px)/.8 "Cormorant Garamond",serif;pointer-events:none;transform:translateY(-50%)}
-#entryPage .entry-botanical-left {left:clamp(22px,7vw,100px);transform:translateY(-50%) rotate(-24deg)}
-#entryPage .entry-botanical-right {right:clamp(22px,7vw,100px);transform:translateY(-50%) scaleX(-1) rotate(-24deg)}
-#entryPage .entry-botanical span:nth-child(2) {margin-left:19px;font-size:.8em}
-@media(min-width:900px) {
-    #entryPage .entry-page-inner {display:grid;grid-template-columns:1fr 300px;grid-template-areas:"mono mono" "eyebrow eyebrow" "names photo" "subtitle photo" "date photo" "welcome photo" "button photo" "footer footer";column-gap:48px;justify-items:center;align-items:center;max-width:790px}
-    #entryPage .entry-monogram{grid-area:mono} #entryPage .entry-eyebrow{grid-area:eyebrow}
-    #entryPage .entry-names{grid-area:names;align-self:end;font-size:88px}
-    #entryPage .entry-subtitle{grid-area:subtitle;align-self:start}
-    #entryPage .entry-photo-composition{grid-area:photo;width:300px;margin:0}
-    #entryPage .entry-date-block{grid-area:date;align-self:end}
-    #entryPage .entry-welcome{grid-area:welcome;align-self:start}
-    #entryPage .entry-enter-button{grid-area:button;align-self:start}
-    #entryPage .entry-footer-note{grid-area:footer}
-}
-@media(max-width:520px) {
-    #entryPage.entry-page{padding:35px 24px 29px}
-    #entryPage .entry-editorial-frame{inset:11px}
-    #entryPage .entry-monogram{margin-bottom:10px}
-    #entryPage .entry-eyebrow{font-size:8px;letter-spacing:2.5px}
-    #entryPage .entry-names{font-size:clamp(62px,17vw,78px)}
-    #entryPage .entry-subtitle{margin:12px 0 17px;font-size:15px}
-    #entryPage .entry-photo-composition{width:min(66vw,245px);margin-bottom:15px}
-    #entryPage .entry-photo-index{left:-19px;font-size:7px}
-    #entryPage .entry-date{gap:9px;font-size:17px}
-    #entryPage .entry-welcome{margin:9px 0 14px;font-size:15px}
-    #entryPage .entry-botanical{opacity:.45;font-size:30px}
-    #entryPage .entry-botanical-left{left:5px} #entryPage .entry-botanical-right{right:5px}
-    #entryPage .entry-footer-note{font-size:6px}
-}
-@media(max-height:760px) and (min-width:521px) {
-    #entryPage.entry-page{padding-top:22px;padding-bottom:22px}
-    #entryPage .entry-monogram{margin-bottom:7px}
-    #entryPage .entry-photo-composition{width:220px}
-    #entryPage .entry-subtitle{margin:9px 0 12px}
-    #entryPage .entry-welcome{margin:7px 0 10px}
-}
-
-</style>
 </head>
 
 <body>
@@ -111,36 +32,146 @@
      ===================================================== -->
 
 <section id="entryPage" class="entry-page">
-    <div class="entry-editorial-frame" aria-hidden="true"></div>
-    <div class="entry-botanical entry-botanical-left" aria-hidden="true"><span>❧</span><span>❦</span><span>❧</span></div>
-    <div class="entry-botanical entry-botanical-right" aria-hidden="true"><span>❧</span><span>❦</span><span>❧</span></div>
+
+    <!-- DECORATIVE FLORAL VINE: LEFT -->
+
+    <svg class="editorial-vine editorial-vine-left"
+         viewBox="0 0 300 150"
+         aria-hidden="true">
+
+        <g fill="none"
+           stroke="#9b8059"
+           stroke-width="1.4"
+           stroke-linecap="round"
+           stroke-linejoin="round">
+
+            <path d="M-10 12 C45 15 45 70 95 75 S150 100 165 150"/>
+            <path d="M32 24 Q42 4 60 12 Q50 31 32 24"/>
+            <path d="M53 46 Q73 27 87 42 Q69 57 53 46"/>
+            <path d="M74 62 Q83 42 101 48 Q93 66 74 62"/>
+            <path d="M103 78 Q118 58 133 70 Q121 87 103 78"/>
+            <path d="M128 103 Q147 86 158 103 Q143 117 128 103"/>
+            <path d="M22 18 Q12 36 26 45 Q37 31 22 18"/>
+            <path d="M61 57 Q45 70 54 85 Q69 74 61 57"/>
+            <path d="M94 75 Q83 93 96 104 Q109 91 94 75"/>
+            <path d="M126 98 Q112 116 126 128 Q140 114 126 98"/>
+
+        </g>
+
+        <g fill="#b69b70">
+            <circle cx="32" cy="24" r="2"/>
+            <circle cx="53" cy="46" r="2"/>
+            <circle cx="74" cy="62" r="2"/>
+            <circle cx="103" cy="78" r="2"/>
+            <circle cx="128" cy="103" r="2"/>
+        </g>
+
+    </svg>
+
+
+    <!-- DECORATIVE FLORAL VINE: RIGHT -->
+
+    <svg class="editorial-vine editorial-vine-right"
+         viewBox="0 0 300 150"
+         aria-hidden="true">
+
+        <g fill="none"
+           stroke="#9b8059"
+           stroke-width="1.4"
+           stroke-linecap="round"
+           stroke-linejoin="round">
+
+            <path d="M310 12 C255 15 255 70 205 75 S150 100 135 150"/>
+            <path d="M268 24 Q258 4 240 12 Q250 31 268 24"/>
+            <path d="M247 46 Q227 27 213 42 Q231 57 247 46"/>
+            <path d="M226 62 Q217 42 199 48 Q207 66 226 62"/>
+            <path d="M197 78 Q182 58 167 70 Q179 87 197 78"/>
+            <path d="M172 103 Q153 86 142 103 Q157 117 172 103"/>
+            <path d="M278 18 Q288 36 274 45 Q263 31 278 18"/>
+            <path d="M239 57 Q255 70 246 85 Q231 74 239 57"/>
+            <path d="M206 75 Q217 93 204 104 Q191 91 206 75"/>
+            <path d="M174 98 Q188 116 174 128 Q160 114 174 98"/>
+
+        </g>
+
+        <g fill="#b69b70">
+            <circle cx="268" cy="24" r="2"/>
+            <circle cx="247" cy="46" r="2"/>
+            <circle cx="226" cy="62" r="2"/>
+            <circle cx="197" cy="78" r="2"/>
+            <circle cx="172" cy="103" r="2"/>
+        </g>
+
+    </svg>
+
+
+    <!-- MAIN ENTRY CONTENT -->
 
     <div class="entry-page-inner">
-        <div class="entry-monogram" aria-label="Neluni and Kavinda"><span>N</span><i>&amp;</i><span>K</span></div>
-        <p class="entry-eyebrow">A CELEBRATION OF LOVE</p>
-        <h1 class="entry-names"><span>Neluni</span><i>&amp;</i><span>Kavinda</span></h1>
-        <p class="entry-subtitle">Together with their families</p>
 
-        <div class="entry-photo-composition">
-            <span class="entry-photo-index">01 <i>—</i> FOREVER</span>
-            <div class="entry-photo-frame">
-                <img src="images/ARW05186.JPG" alt="Neluni and Kavinda">
+        <p class="editorial-kicker">
+            THE WEDDING OF
+        </p>
+
+        <h1 class="editorial-names">
+            <span>Neluni</span>
+            <span class="editorial-ampersand">&amp;</span>
+            <span>Kavinda</span>
+        </h1>
+
+        <div class="editorial-rule" aria-hidden="true">
+            <span></span>
+            <span class="editorial-diamond">✦</span>
+            <span></span>
+        </div>
+
+        <!-- <p class="editorial-invitation">
+            Together with their families
+        </p> -->
+
+        <!-- COUPLE PHOTO -->
+
+        <div class="entry-photo-area">
+
+            <div class="entry-photo-back-frame"></div>
+
+            <div class="entry-photo-main">
+                <img src="images/ARW05186.JPG"
+                     alt="Neluni and Kavinda">
             </div>
-            <span class="entry-photo-caption">A love written in the stars</span>
-            <span class="entry-photo-sparkle entry-sparkle-one">✧</span>
-            <span class="entry-photo-sparkle entry-sparkle-two">✦</span>
+
+            <div class="entry-photo-front-line"></div>
+
         </div>
 
-        <div class="entry-date-block">
-            <span class="entry-date-label">PLEASE SAVE OUR DATE</span>
-            <p class="entry-date"><span>16</span><i></i><span>JANUARY</span><i></i><span>2027</span></p>
-        </div>
-        <p class="entry-welcome">A beautiful beginning to our forever</p>
-        <button id="enterStory" class="entry-enter-button" type="button">
-            <span>EXPLORE OUR INVITATION</span><b aria-hidden="true">↗</b>
+        <p class="editorial-date-label">
+            SAVE THE DATE
+        </p>
+
+        <p class="editorial-date">
+            <span>16</span>
+            <span class="editorial-date-divider">·</span>
+            <span>JANUARY</span>
+            <span class="editorial-date-divider">·</span>
+            <span>2027</span>
+        </p>
+
+        <p class="editorial-welcome">
+            A beautiful beginning to our forever
+        </p>
+
+        <button id="enterStory"
+                class="editorial-enter-button"
+                type="button">
+
+            <span>ENTER OUR STORY</span>
+            <span class="editorial-button-heart"
+                  aria-hidden="true">♡</span>
+
         </button>
-        <p class="entry-footer-note">WITH LOVE, NELUNI &amp; KAVINDA</p>
+
     </div>
+
 </section>
 
 
